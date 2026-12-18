@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Learning Log{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  {% if topic %}<a class="back" href="{% url 'learning_logs:topic' topic.id %}">← {{ topic.text }}</a>{% else %}<a class="back" href="{% url 'learning_logs:topics' %}">← Все темы</a>{% endif %}
+  <section class="form-card"><p class="eyebrow"><span></span> МОЙ ДНЕВНИК</p><h1>{{ heading }}</h1>
+  <form method="post">{% csrf_token %}{% include "log/fields.html" %}
+  <button class="btn primary-btn" type="submit">{{ action }}</button></form></section>
+</div>
+{% endblock %}

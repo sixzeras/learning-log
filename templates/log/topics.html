@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Мои темы · Learning Log{% endblock %}
+{% block content %}
+<section class="page-head"><div><p class="eyebrow"><span></span> МОЙ ДНЕВНИК</p><h1>Мои темы</h1><p class="lede">Отдельное место для каждого предмета или навыка.</p></div>
+<a class="btn primary-btn" href="{% url 'learning_logs:new_topic' %}">+ Новая тема</a></section>
+<form class="search" method="get" role="search"><label class="visually-hidden" for="q">Искать по названию</label><input id="q" class="form-control" type="search" name="q" maxlength="160" placeholder="Поиск по названию" value="{{ search }}"><button class="btn outline-btn">Найти</button>{% if search %}<a class="btn btn-link" href="{% url 'learning_logs:topics' %}">Сбросить</a>{% endif %}</form>
+{% if topics %}<ul class="topic-grid">{% for topic in topics %}
+<li class="topic-card"><a href="{% url 'learning_logs:topic' topic.id %}"><div class="topic-meta"><time datetime="{{ topic.date_added|date:'c' }}">{{ topic.date_added|date:'j E Y' }}</time><span>Записей: {{ topic.entry_total }}</span></div><h2>{{ topic.text }}</h2><span class="open-label">Открыть тему <span aria-hidden="true">→</span></span></a></li>
+{% endfor %}</ul>{% else %}
+<div class="empty"><h2>{% if search %}Темы не найдены{% else %}Здесь будут твои темы{% endif %}</h2><p>{% if search %}Попробуй изменить запрос или сбросить поиск.{% else %}Создай первую тему, чтобы добавить в неё учебные записи.{% endif %}</p></div>
+{% endif %}
+{% include "log/pagination.html" %}
+{% endblock %}

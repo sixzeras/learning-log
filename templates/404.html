@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Страница не найдена · Learning Log{% endblock %}
+{% block content %}<div class="empty"><p class="eyebrow">404</p><h1>Страница не найдена</h1><p>Проверь адрес или вернись на главную.</p><a class="btn primary-btn" href="{% url 'learning_logs:index' %}">На главную</a></div>{% endblock %}

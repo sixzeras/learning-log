@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Регистрация · Learning Log{% endblock %}
+{% block content %}
+<section class="form-card auth"><p class="eyebrow"><span></span> НОВЫЙ ДНЕВНИК</p><h1>Регистрация</h1><p>Создай аккаунт, чтобы сохранять личные учебные записи.</p>
+<form method="post">{% csrf_token %}{% include "log/fields.html" %}<button class="btn primary-btn" type="submit">Создать аккаунт</button></form>
+<p class="form-foot">Уже есть аккаунт? <a href="{% url 'users:login' %}">Войти</a></p></section>
+{% endblock %}

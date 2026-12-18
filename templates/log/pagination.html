@@ -1,0 +1,7 @@
+{% if page_obj.has_other_pages %}
+<nav class="pagination-nav" aria-label="Страницы">
+{% if page_obj.has_previous %}<a class="btn outline-btn" href="?page={{ page_obj.previous_page_number }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}">← Назад</a>{% endif %}
+<span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a class="btn outline-btn" href="?page={{ page_obj.next_page_number }}{% if search %}&amp;q={{ search|urlencode }}{% endif %}">Вперёд →</a>{% endif %}
+</nav>
+{% endif %}

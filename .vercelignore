@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+.venv
+ll_env
+*.sqlite3*
+**/__pycache__
+staticfiles
+.vercel

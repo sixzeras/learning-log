@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow"><span></span> ЛИЧНЫЙ УЧЕБНЫЙ ДНЕВНИК</p>
+    <h1>Учись. Записывай.<br><em>Возвращайся.</em></h1>
+    <p class="lede">Собирай всё, что изучаешь, в одном месте. Заведи тему, добавь первые заметки и возвращайся к ним перед практикой или экзаменом.</p>
+    <div class="actions">
+      {% if user.is_authenticated %}
+        <a class="btn primary-btn" href="{% url 'learning_logs:topics' %}">Открыть мои темы <span aria-hidden="true">→</span></a>
+      {% else %}
+        <a class="btn primary-btn" href="{% url 'users:register' %}">Начать вести дневник <span aria-hidden="true">→</span></a>
+        <a class="btn outline-btn" href="{% url 'users:login' %}">Войти</a>
+      {% endif %}
+    </div>
+  </div>
+  <aside class="sample" aria-label="Пример записи">
+    <div class="sample-meta"><span>ПРИМЕР ЗАПИСИ</span><span>01 / 03</span></div>
+    <div class="sample-body"><p class="tag">Python · веб-разработка</p><h2>Как работает Django?</h2>
+      <p>Запрос приходит по URL. Представление получает данные и передаёт их шаблону. В ответ браузер получает готовую страницу.</p>
+      <p>Дальше: сделать маленькое приложение и написать первый тест.</p></div>
+    <div class="sample-meta sample-foot"><span>МОЙ ДНЕВНИК</span><span aria-hidden="true">✦</span></div>
+  </aside>
+</section>
+<section class="steps" aria-label="Как пользоваться">
+  <article><span>01</span><h2>Создай тему</h2><p>Раздели заметки по предметам, навыкам или проектам.</p></article>
+  <article><span>02</span><h2>Запиши главное</h2><p>Сохраняй примеры, выводы и вопросы, к которым нужно вернуться.</p></article>
+  <article><span>03</span><h2>Повтори материал</h2><p>Открой свои записи перед практикой. Другие пользователи их не видят.</p></article>
+</section>
+{% endblock %}

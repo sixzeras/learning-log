@@ -1,0 +1,16 @@
+[project]
+name = "learning-log"
+version = "1.0.0"
+description = "Личный учебный дневник на Django"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "Django>=5.2,<5.3",
+  "whitenoise>=6.9,<7",
+  "gunicorn>=23,<24",
+  "dj-database-url>=3,<4",
+  "python-dotenv>=1,<2",
+  "psycopg[binary]>=3.2,<4",
+]
+
+[tool.vercel.scripts]
+build = 'sh vercel-build.sh'
